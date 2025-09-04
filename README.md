@@ -180,3 +180,4 @@ Publica el mejor (velocidad, ángulo) en /drive.
 
 * Depende fuertemente de un buen sensor LiDAR y de parámetros bien ajustados.
 
+simulacion completa con 10 vueltas: https://youtu.be/5aBf_OxiCD4
