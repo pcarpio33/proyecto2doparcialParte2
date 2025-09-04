@@ -108,3 +108,75 @@ Cuando el coche llega al último waypoint (meta), se detecta el final de la vuel
 
 Se reinicia el recorrido desde el primer waypoint y se cuenta cuántas vueltas se han completado.
 
+## FUNCIONAMIENTO DEL CONTROLADOR DWA
+
+El Dynamic Window Approach es un planificador local de trayectorias en tiempo real que calcula comandos de velocidad y ángulo de giro teniendo en cuenta:
+
+- La dinámica del robot (sus limitaciones físicas)
+
+- El entorno (obstáculos del LiDAR)
+
+- Qué trayectorias son seguras (libres de colisiones).
+
+- El objetivo local (waypoint de la ruta global)
+
+- Qué trayectorias acercan más al robot a su objetivo.
+
+### ¿Cómo funciona DWA?
+
+Generación de velocidades candidatas
+
+El robot no puede elegir cualquier velocidad, solo valores dentro de una ventana dinámica:
+
+- [v_min, v_max] → velocidades lineales alcanzables en el próximo intervalo de tiempo.
+
+- [ω_min, ω_max] → velocidades angulares alcanzables (relacionadas con el ángulo de dirección).
+  
+<p align="center">
+<img width="762" height="480" alt="image" src="https://github.com/user-attachments/assets/dde80998-20b3-44d7-8b28-4f912baea947" />
+</p>
+
+### DWA en mi proyecto
+
+
+**Entrada:**
+
+Waypoints del .csv (ruta global).
+
+Odometría /ego_racecar/odom.
+
+LiDAR /scan.
+
+**Proceso:**
+
+Calcula el objetivo local (waypoint más cercano + lookahead).
+
+Genera candidatos (velocidad, giro).
+
+Simula trayectorias.
+
+Evalúa cada una con heading + clearance + velocidad.
+
+**Salida:**
+
+Publica el mejor (velocidad, ángulo) en /drive.
+
+### Ventajas de DWA
+
+* Genera trayectorias dinámicamente seguras evitando obstáculos en tiempo real.
+
+* Considera limitaciones físicas del robot (velocidad, aceleración, radio de giro).
+
+* Se adapta a entornos dinámicos con obstáculos en movimiento.
+
+
+### Desventajas de DWA
+
+* Requiere mucho cómputo si se prueban muchas combinaciones de velocidad y giro.
+
+* Tiende a no seguir exactamente la ruta global, ya que prioriza seguridad sobre precisión.
+
+* Puede quedarse atascado en callejones sin salida si no hay estrategia de escape.
+
+* Depende fuertemente de un buen sensor LiDAR y de parámetros bien ajustados.
+
