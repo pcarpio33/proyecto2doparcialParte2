@@ -65,7 +65,7 @@ En la terminal podemos observar como el robot completa las vueltas correspondien
   <img width="950" height="559" alt="image" src="https://github.com/user-attachments/assets/819d7f13-b8ee-4e3b-b5a6-17ec4ec3c232" />
 </p>
 
-video muestra de la ruta:  
+video muestra de la ruta:  https://youtu.be/Mz_a11-xn8E
 
 ## EXPLICACION
 
